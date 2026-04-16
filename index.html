@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runway View Hotel | โรงแรมหรูวิวสนามบิน</title>
+  <meta name="description" content="สัมผัสประสบการณ์การพักผ่อนสุดหรูพร้อมวิวสนามบินที่งดงาม ณ Runway View Hotel">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --background: #f7f5f2;
+      --foreground: #2d2520;
+      --card: #faf9f7;
+      --card-foreground: #2d2520;
+      --primary: #4a3f35;
+      --primary-foreground: #faf8f5;
+      --secondary: #ebe7e1;
+      --secondary-foreground: #3a322b;
+      --muted: #f0ece6;
+      --muted-foreground: #6b5f54;
+      --accent: #b8956c;
+      --accent-foreground: #faf8f5;
+      --border: #ddd6cc;
+      --radius: 0.5rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+    }
+
+    .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(250, 249, 247, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--foreground);
+    }
+
+    .logo-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    nav {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      nav {
+        display: flex;
+        gap: 2rem;
+      }
+    }
+
+    nav a {
+      color: var(--muted-foreground);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: var(--foreground);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .btn-primary:hover {
+      background: #3a322b;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+
+    .btn-outline:hover {
+      background: var(--secondary);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-foreground);
+    }
+
+    .btn-accent:hover {
+      background: #a6845e;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    .hero-subtitle {
+      color: var(--accent);
+      font-size: 0.875rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 400;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-description {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: white;
+      opacity: 0.7;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    /* Sections */
+    section {
+      padding: 6rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-subtitle {
+      color: var(--accent);
+      font-size: 0.875rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 400;
+      color: var(--foreground);
+      margin-bottom: 1rem;
+    }
+
+    .section-description {
+      color: var(--muted-foreground);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .about-card {
+      text-align: center;
+      padding: 2.5rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .about-icon {
+      width: 4rem;
+      height: 4rem;
+      margin: 0 auto 1.5rem;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .about-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .about-card p {
+      color: var(--muted-foreground);
+      line-height: 1.7;
+    }
+
+    /* Rooms Section */
+    .rooms-section {
+      background: var(--secondary);
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .rooms-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .room-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .room-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .room-image {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .room-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .room-card:hover .room-image img {
+      transform: scale(1.05);
+    }
+
+    .room-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--accent);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .room-content {
+      padding: 1.5rem;
+    }
+
+    .room-content h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .room-content p {
+      color: var(--muted-foreground);
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+
+    .room-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .amenity-tag {
+      background: var(--secondary);
+      color: var(--muted-foreground);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+    }
+
+    .room-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .room-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .room-price span {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+    }
+
+    /* Experience Section */
+    .experience-section {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .experience-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .experience-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .experience-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+    }
+
+    .experience-content {
+      position: relative;
+      z-index: 10;
+      max-width: 600px;
+      padding: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .experience-content {
+        padding: 4rem;
+      }
+    }
+
+    .experience-content .section-subtitle,
+    .experience-content .section-title {
+      text-align: left;
+    }
+
+    .experience-content .section-title {
+      color: white;
+    }
+
+    .experience-content p {
+      color: rgba(255,255,255,0.9);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .experience-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .experience-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .feature-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: var(--accent);
+    }
+
+    /* Spa Section */
+    .spa-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .spa-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .spa-image {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .spa-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .spa-content {
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 1024px) {
+      .spa-content {
+        padding: 0 2rem;
+      }
+    }
+
+    .spa-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+
+    .spa-content p {
+      color: var(--muted-foreground);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .spa-services {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .spa-service {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted-foreground);
+    }
+
+    /* Booking Section */
+    .booking-section {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .booking-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .booking-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+
+    .booking-info p {
+      opacity: 0.9;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0.9;
+    }
+
+    .booking-form {
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: var(--radius);
+      backdrop-filter: blur(10px);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group select option {
+      background: var(--primary);
+      color: white;
+    }
+
+    .booking-form .btn {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--foreground);
+      color: var(--background);
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 2fr repeat(3, 1fr);
+      }
+    }
+
+    .footer-brand h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      opacity: 0.7;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--background);
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .footer-column h4 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-column a {
+      color: var(--background);
+      opacity: 0.7;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .footer-column a:hover {
+      opacity: 1;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-bottom p {
+      opacity: 0.6;
+      font-size: 0.875rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--background);
+      opacity: 0.6;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: opacity 0.2s;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+    }
+
+    /* Utility */
+    .text-balance {
+      text-wrap: balance;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.9.3 1.1l5.2 3L6.4 14l-2.2-.6c-.4-.1-.9.1-1.1.5l-.2.3c-.2.4-.1.8.2 1.1l3.2 2.2 2.2 3.2c.2.3.7.4 1.1.2l.3-.2c.4-.2.6-.7.5-1.1l-.6-2.2 2.7-2.5 3 5.2c.2.4.7.5 1.1.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
+          </svg>
+        </div>
+        <span class="logo-text">RUNWAY VIEW</span>
+      </a>
+      <nav>
+        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#rooms">ห้องพัก</a>
+        <a href="#experience">ประสบการณ์</a>
+        <a href="#spa">สปา</a>
+        <a href="#booking">จองห้องพัก</a>
+      </nav>
+      <a href="#booking" class="btn btn-primary" style="display: none;">
+        จองเลย
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80" alt="Luxury hotel room with airport view">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-subtitle">Welcome to Runway View Hotel</p>
+      <h1 class="hero-title font-serif text-balance">ที่พักหรูหรา<br>กับวิวสนามบินที่งดงาม</h1>
+      <p class="hero-description">สัมผัสประสบการณ์การพักผ่อนที่ไม่เหมือนใคร ชมเครื่องบินขึ้นลงจากห้องพักสุดหรูของคุณ พร้อมบริการระดับพรีเมียมที่จะทำให้ทุกช่วงเวลาพิเศษยิ่งขึ้น</p>
+      <div class="hero-buttons">
+        <a href="#booking" class="btn btn-accent">จองห้องพัก</a>
+        <a href="#rooms" class="btn btn-outline" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: white;">ดูห้องพัก</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span style="font-size: 0.75rem; letter-spacing: 0.1em;">SCROLL</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M19 12l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-subtitle">Why Choose Us</p>
+        <h2 class="section-title font-serif">ประสบการณ์ที่ไม่เหมือนใคร</h2>
+        <p class="section-description">เราผสมผสานความหรูหราเข้ากับทัศนียภาพที่หาที่ไหนไม่ได้ เพื่อมอบการพักผ่อนที่สมบูรณ์แบบ</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/>
+            </svg>
+          </div>
+          <h3 class="font-serif">วิวพาโนรามา 180 องศา</h3>
+          <p>ทุกห้องพักได้รับการออกแบบให้เห็นวิวรันเวย์และท้องฟ้าอันกว้างไกล ให้คุณชมเครื่องบินขึ้นลงได้ตลอดทั้งวัน</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
+          <h3 class="font-serif">ความสงบท่ามกลางความเคลื่อนไหว</h3>
+          <p>ระบบกันเสียงระดับพรีเมียมช่วยให้คุณเพลิดเพลินกับวิวโดยไม่ถูกรบกวน สัมผัสความสงบอย่างแท้จริง</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif">บริการระดับ 5 ดาว</h3>
+          <p>ทีมงานมืออาชีพพร้อมดูแลคุณตลอด 24 ชั่วโมง ด้วยบริการส่วนตัวที่ใส่ใจทุกรายละเอียด</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms Section -->
+  <section id="rooms" class="rooms-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-subtitle">Our Accommodations</p>
+        <h2 class="section-title font-serif">ห้องพักและห้องสวีท</h2>
+        <p class="section-description">เลือกห้องพักที่เหมาะกับคุณ ทุกห้องมาพร้อมวิวสนามบินที่น่าทึ่ง</p>
+      </div>
+      <div class="rooms-grid">
+        <div class="room-card">
+          <div class="room-image">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80" alt="Deluxe Room">
+          </div>
+          <div class="room-content">
+            <h3 class="font-serif">Deluxe Room</h3>
+            <p>ห้องพักขนาด 45 ตร.ม. พร้อมวิวรันเวย์</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">King Bed</span>
+              <span class="amenity-tag">วิวรันเวย์</span>
+              <span class="amenity-tag">อ่างอาบน้ำ</span>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">฿8,500 <span>/ คืน</span></div>
+              <a href="#booking" class="btn btn-outline">เลือกห้อง</a>
+            </div>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-image">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" alt="Executive Suite">
+            <span class="room-badge">ยอดนิยม</span>
+          </div>
+          <div class="room-content">
+            <h3 class="font-serif">Executive Suite</h3>
+            <p>ห้องสวีทขนาด 75 ตร.ม. พร้อมระเบียงส่วนตัว</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">King Bed</span>
+              <span class="amenity-tag">ระเบียงส่วนตัว</span>
+              <span class="amenity-tag">ห้องนั่งเล่น</span>
+              <span class="amenity-tag">มินิบาร์</span>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">฿15,000 <span>/ คืน</span></div>
+              <a href="#booking" class="btn btn-outline">เลือกห้อง</a>
+            </div>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-image">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Presidential Suite">
+            <span class="room-badge">พิเศษสุด</span>
+          </div>
+          <div class="room-content">
+            <h3 class="font-serif">Presidential Suite</h3>
+            <p>ห้องสวีทสุดหรู 150 ตร.ม. วิว 180 องศา</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">2 King Beds</span>
+              <span class="amenity-tag">จากุซซี่</span>
+              <span class="amenity-tag">บัตเลอร์ส่วนตัว</span>
+              <span class="amenity-tag">ห้องทำงาน</span>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">฿35,000 <span>/ คืน</span></div>
+              <a href="#booking" class="btn btn-outline">เลือกห้อง</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="experience-section">
+    <div class="experience-bg">
+      <img src="https://images.unsplash.com/photo-1470219556762-1771e7f9427d?w=1920&q=80" alt="Sky Lounge">
+    </div>
+    <div class="experience-overlay"></div>
+    <div class="container">
+      <div class="experience-content">
+        <p class="section-subtitle">Sky Lounge</p>
+        <h2 class="section-title font-serif">ประสบการณ์บนชั้นดาดฟ้า</h2>
+        <p>เพลิดเพลินกับค็อกเทลรสเลิศและอาหารชั้นเยี่ยม พร้อมชมวิวเครื่องบินขึ้นลงยามค่ำคืน ที่ Sky Lounge ของเรา</p>
+        <div class="experience-features">
+          <div class="experience-feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>เปิดให้บริการ 17:00 - 01:00</span>
+          </div>
+          <div class="experience-feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>ค็อกเทลซิกเนเจอร์มากกว่า 50 รายการ</span>
+          </div>
+          <div class="experience-feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>ดนตรีสดทุกวันศุกร์-เสาร์</span>
+          </div>
+        </div>
+        <a href="#booking" class="btn btn-accent">จองโต๊ะ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spa Section -->
+  <section id="spa">
+    <div class="container">
+      <div class="spa-grid">
+        <div class="spa-image">
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80" alt="Spa treatment">
+        </div>
+        <div class="spa-content">
+          <p class="section-subtitle">Serenity Spa</p>
+          <h2 class="font-serif">ผ่อนคลายกายและใจ</h2>
+          <p>ปรนนิบัติร่างกายด้วยทรีทเมนต์สปาระดับโลก ผสมผสานศาสตร์แห่งการนวดไทยโบราณกับเทคนิคสมัยใหม่ ในบรรยากาศที่สงบและผ่อนคลาย</p>
+          <div class="spa-services">
+            <div class="spa-service">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span>นวดไทยโบราณ</span>
+            </div>
+            <div class="spa-service">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span>อโรมาเธอราพี</span>
+            </div>
+            <div class="spa-service">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span>หินร้อนบำบัด</span>
+            </div>
+            <div class="spa-service">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span>ทรีทเมนต์ใบหน้า</span>
+            </div>
+          </div>
+          <a href="#booking" class="btn btn-primary">จองทรีทเมนต์</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="booking-section">
+    <div class="container">
+      <div class="booking-grid">
+        <div class="booking-info">
+          <p class="section-subtitle" style="color: var(--accent);">Book Your Stay</p>
+          <h2 class="font-serif">เริ่มต้นประสบการณ์ของคุณ</h2>
+          <p>พร้อมให้บริการคุณตลอด 24 ชั่วโมง ติดต่อเราเพื่อจองห้องพักหรือสอบถามข้อมูลเพิ่มเติม</p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>+66 2 123 4567</span>
+            </div>
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <span>reservations@runwayview.com</span>
+            </div>
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>123 Airport Road, Bangkok 10210</span>
+            </div>
+          </div>
+        </div>
+        <form class="booking-form" onsubmit="event.preventDefault(); alert('ขอบคุณสำหรับการจอง! เราจะติดต่อกลับภายใน 24 ชั่วโมง');">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>ชื่อ-นามสกุล</label>
+              <input type="text" placeholder="กรุณากรอกชื่อ" required>
+            </div>
+            <div class="form-group">
+              <label>อีเมล</label>
+              <input type="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label>เช็คอิน</label>
+              <input type="date" required>
+            </div>
+            <div class="form-group">
+              <label>เช็คเอาท์</label>
+              <input type="date" required>
+            </div>
+            <div class="form-group">
+              <label>ประเภทห้อง</label>
+              <select required>
+                <option value="">เลือกประเภทห้อง</option>
+                <option value="deluxe">Deluxe Room - ฿8,500/คืน</option>
+                <option value="executive">Executive Suite - ฿15,000/คืน</option>
+                <option value="presidential">Presidential Suite - ฿35,000/คืน</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>จำนวนผู้เข้าพัก</label>
+              <select required>
+                <option value="">เลือกจำนวน</option>
+                <option value="1">1 ท่าน</option>
+                <option value="2">2 ท่าน</option>
+                <option value="3">3 ท่าน</option>
+                <option value="4">4 ท่าน</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label>ข้อความเพิ่มเติม</label>
+              <textarea rows="3" placeholder="ความต้องการพิเศษ หรือคำถามอื่นๆ"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-accent">ส่งคำขอจอง</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="font-serif">Runway View Hotel</h3>
+          <p>ประสบการณ์การพักผ่อนสุดหรูพร้อมวิวสนามบินที่งดงาม สถานที่ที่ความหรูหราและความสงบมาบรรจบกัน</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>ห้องพัก</h4>
+          <ul>
+            <li><a href="#rooms">Deluxe Room</a></li>
+            <li><a href="#rooms">Executive Suite</a></li>
+            <li><a href="#rooms">Presidential Suite</a></li>
+            <li><a href="#rooms">ข้อเสนอพิเศษ</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>บริการ</h4>
+          <ul>
+            <li><a href="#spa">Serenity Spa</a></li>
+            <li><a href="#experience">Sky Lounge</a></li>
+            <li><a href="#">ห้องอาหาร</a></li>
+            <li><a href="#">ฟิตเนส</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>ข้อมูล</h4>
+          <ul>
+            <li><a href="#about">เกี่ยวกับเรา</a></li>
+            <li><a href="#">ติดต่อเรา</a></li>
+            <li><a href="#">คำถามที่พบบ่อย</a></li>
+            <li><a href="#">ร่วมงานกับเรา</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Runway View Hotel. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">นโยบายความเป็นส่วนตัว</a>
+          <a href="#">ข้อกำหนดการใช้งาน</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
